@@ -4,7 +4,7 @@ Last updated: 2026-10-21
 
 ## Where it is
 
-The live site at https://barstripelab.web.sudarshantechlabs.com is served by the shared `web-sites` Cloudflare Worker. A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo.
+The live site at https://barstripelab-web.sudarshantechlabs.com is served by the shared `web-sites` Cloudflare Worker. A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo.
 
 Version 2.0.0 is on `main`. The home page is a four-step flow. It takes a number, asks where the barcode will be scanned, lets you pick one of 46 shapes, and shows the result on a product panel: a coffee bag, a can, a snack box or a swing tag.
 
