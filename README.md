@@ -4,7 +4,7 @@ BarStripeLab makes EAN-13, EAN-8, UPC-A and Code 128 barcodes with a scan-safety
 
 It is free, has no account and runs entirely in your browser.
 
-**Live:** https://barstripelab.sudarshantechlabs.com
+**Live:** https://barstripelab.web.sudarshantechlabs.com
 
 ![BarStripeLab: barcodes shaped as a coffee cup, a cat, a palm tree and a heart](public/og-image.png)
 
@@ -19,7 +19,7 @@ The generator is one four-step flow:
 
 Press `/`, or use **All settings** in the header, to open every setting in one sheet.
 
-Every shape has its own page at `/shape/<id>`. There is also a [barcode tattoo page](https://barstripelab.sudarshantechlabs.com/barcode-tattoo), which opens in Art mode.
+Every shape has its own page at `/shape/<id>`. There is also a [barcode tattoo page](https://barstripelab.web.sudarshantechlabs.com/barcode-tattoo), which opens in Art mode.
 
 ## Formats
 
@@ -61,7 +61,7 @@ Keyboard shortcuts, held with Option (Alt): S changes the shape, C changes the c
 
 ## Privacy and the AI generator
 
-The barcode is drawn in your browser. The source has no analytics code. The site is served by Cloudflare Pages, which handles the page requests.
+The barcode is drawn in your browser. The source has no analytics code. The site is served by the shared `web-sites` Cloudflare Worker, which handles the page requests.
 
 The last design is kept in your browser's local storage, so "Continue where you left off" works. Clear the site's data to remove it.
 
@@ -90,13 +90,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a shape or a template.
 
 ## Deployment
 
-The site is a Next.js static export (`output: "export"`). Cloudflare Pages builds it from the `main` branch with:
-
-- Build command: `pnpm build`
-- Build output directory: `out`
-- Node version: `24.22.0` (from `.nvmrc`)
-
-The Cloudflare Pages settings are in the Cloudflare dashboard, not in this repo.
+The site is a Next.js static export (`output: "export"`), built with `pnpm build` into `out` (Node `24.22.0`, from `.nvmrc`). It is served by the shared `web-sites` Cloudflare Worker.
+A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo.
 
 `public/_headers` sets the security headers, including the Content-Security-Policy, and long-lived caching for `/_next/static/*`. The sitemap (`/sitemap.xml`) and `robots.txt` are generated at build time.
 
